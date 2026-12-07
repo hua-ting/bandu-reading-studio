@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伴读 · 主动阅读书房</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="reader-progress-line"></div>
+<button id="immersive-exit" type="button" class="btn btn-outline btn-xs" onclick="BanduUI.toggleImmersive()">退出沉浸 (Esc / F)</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="BanduUI.go('home')">
+      <span class="brand-title">伴读</span>
+      <span class="brand-sub">主动阅读书房</span>
+    </div>
+    <nav class="nav-bar" id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<!-- 全局书房小精灵（可换皮肤 / 眨眼微表情 / 健康提醒 / 拖动换位） -->
+<button id="idea-fab" type="button" title="书房小精灵 · 点击互动 · 拖动换位" aria-label="书房小精灵"></button>
+<div id="mascot-bubble" role="dialog" aria-label="小精灵对话"></div>
+
+<!-- 阅读器划词浮动工具条 -->
+<div id="sel-bar" role="toolbar" aria-label="划词操作">
+  <button type="button" class="hl-dot teal" title="黛青划线" onclick="BanduUI.selToExcerpt('teal')"></button>
+  <button type="button" class="hl-dot amber" title="琥珀划线" onclick="BanduUI.selToExcerpt('amber')"></button>
+  <button type="button" class="hl-dot vermilion" title="朱砂划线" onclick="BanduUI.selToExcerpt('vermilion')"></button>
+  <span class="sel-sep"></span>
+  <button type="button" onclick="BanduUI.selToNote()">记灵感</button>
+  <button type="button" onclick="BanduUI.selToAskAI()">问 AI</button>
+  <button type="button" onclick="BanduUI.selToQuoteCard()">书摘卡</button>
+</div>
+
+<!-- 弹层容器 -->
+<div class="mask" id="maskNote" onclick="if(event.target===this)BanduUI.closeSheet('maskNote')"></div>
+<div class="mask" id="maskAdd" onclick="if(event.target===this)BanduUI.closeSheet('maskAdd')"></div>
+<div class="mask" id="maskChat" onclick="if(event.target===this)BanduUI.closeChat()"></div>
+<div class="mask" id="maskReview" onclick="if(event.target===this)BanduUI.closeSheet('maskReview')"></div>
+<div class="mask" id="maskExcerpt" onclick="if(event.target===this)BanduUI.closeSheet('maskExcerpt')"></div>
+<div class="mask" id="maskConsent" onclick="if(event.target===this)BanduUI.closeSheet('maskConsent')"></div>
+<div class="mask" id="maskNotice" onclick="if(event.target===this)BanduUI.closeSheet('maskNotice')"></div>
+<div class="mask" id="maskAnchors" onclick="if(event.target===this)BanduUI.closeSheet('maskAnchors')"></div>
+<div class="mask" id="maskCmd" onclick="if(event.target===this)BanduUI.closeSheet('maskCmd')"></div>
+<div class="mask" id="maskConfirm" onclick="if(event.target===this)BanduUI.closeSheet('maskConfirm')"></div>
+
+<div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js" defer></script>
+<script src="views.js" defer></script>
+</body>
+</html>
