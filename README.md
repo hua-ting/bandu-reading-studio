@@ -1,6 +1,10 @@
 # 伴读 · 主动阅读书房 (Bandu Reading Studio)
 
-> 把《如何阅读一本书》的方法论融入真实阅读过程的主动阅读工作台。零外部 CSS/JS 框架依赖、纯本地隐私优先、开箱即用。
+[![在线体验地址](https://img.shields.io/badge/在线体验地址-GitHub%20Pages-9b3b32?style=for-the-badge)](https://hua-ting.github.io/bandu-reading-studio/)
+
+**在线体验地址：[打开伴读 · 主动阅读书房](https://hua-ting.github.io/bandu-reading-studio/)**
+
+> 把《如何阅读一本书》的方法论融入真实阅读过程的主动阅读工作台。零外部 CSS/JS 框架依赖、本地存储优先、开箱即用。
 
 ## ✨ 核心特性
 
@@ -17,10 +21,23 @@
 
 ## 🚀 本地运行与在线体验
 
-- **本地体验**：直接双击 `index.html` 即可打开，或运行 `python3 -m http.server 8000` 访问 `http://localhost:8000`。
-- **在线部署**：纯静态文件，开启 GitHub Pages（根目录即可）即可作为体验网站上线，并自动启用 PWA 离线缓存。
+在线访问：[https://hua-ting.github.io/bandu-reading-studio/](https://hua-ting.github.io/bandu-reading-studio/)。无需安装或注册，AI 功能需自行配置兼容接口。
 
-## 🔒 隐私与版权边界
+推荐在项目根目录启动静态服务器：
 
-- 所有书架数据、笔记、设置与 API Key 仅存储在你的本机浏览器（`localStorage` + `IndexedDB`），导出 JSON 备份时自动脱敏清除 API Key。
-- 不内嵌、不抓取任何版权书籍原文；找书功能仅预置合法公版与开放书目源，现代版权书籍请自行合法获取 `.txt` / `.md` 后本地导入。
+```bash
+python -m http.server 8000
+```
+
+然后打开 [http://localhost:8000](http://localhost:8000)。macOS / Linux 也可使用 `python3`。双击 `index.html` 可快速预览；Service Worker 离线缓存需在 HTTPS 或 localhost 下使用，并在首次成功联网加载后生效。
+
+项目为纯静态 SPA，无需构建或安装 npm 依赖。GitHub Pages 从 `main` 分支根目录 `/` 发布。界面不依赖外部 CSS/JS 框架 CDN；可选字体通过 Google Fonts 加载，不可用时使用本机回退字体。AI 对话、公版检索与在线下载需要网络及对应服务可用。
+
+## 🔒 隐私与版权说明
+
+- **本地存储**：书架、笔记、设置与 API Key 保存在当前浏览器的 `localStorage` / `IndexedDB` 中，不会因使用 GitHub Pages 自动同步到仓库。清除浏览器数据可能导致记录丢失，请及时备份。
+- **备份边界**：导出 JSON 时会清除 API Key；导入书籍的原文保存在 IndexedDB，不包含在 JSON 备份中，请另行保留原始文件。
+- **AI 服务**：使用 AI 功能时，相关提示词、阅读记录或原文片段会发送至你配置的服务；API Key 用于该接口的鉴权。请仅配置可信服务，并了解其隐私政策及费用。Key 存储在浏览器中，并非加密密钥保险箱。
+- **外部请求**：Google Fonts、在线书源及 AI 接口可能接收必要的网络请求信息；公版检索与下载受网络、跨域策略和服务可用性影响。
+- **内容版权**：项目不附带受版权保护的现代书籍全文。预置书单面向公版内容及开放书目；公版状态因国家或地区而异，请遵守所在地法律及书源条款。现代版权书籍请合法获取 `.txt` / `.md` 后本地导入。
+- **方法论与许可**：本项目参考《如何阅读一本书》的阅读方法，不代表与原作者或出版社存在关联。仓库目前未附开源许可证，公开可访问不等于授予任意使用、修改或再分发的许可。
